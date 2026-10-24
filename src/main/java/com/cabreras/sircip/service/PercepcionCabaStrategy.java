@@ -12,10 +12,11 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
+
+import static com.cabreras.sircip.service.PercepcionStrategy.calcularImpuesto;
 
 @Component
 @Order(1)
@@ -37,8 +38,8 @@ public class PercepcionCabaStrategy implements PercepcionStrategy {
         var padron = getPadron(request.periodo(), request.cuit());
         var alicuota = padron.map(PadronCaba::getAlicuota)
                 .orElseGet(() -> request.jurisdicciones().contains(JURISDICCION_CABA) ? ALICUOTA_1 : ALICUOTA_2);
-        var importe = request.monto().multiply(alicuota).divide(BD_100, RoundingMode.HALF_UP);
-        var response = new PercepcionResponse(CABA, alicuota, request.monto(), importe);
+        var importe = calcularImpuesto(request.baseImponible(), alicuota);
+        var response = new PercepcionResponse(CABA, alicuota, request.baseImponible(), importe);
         return List.of(response);
     }
 

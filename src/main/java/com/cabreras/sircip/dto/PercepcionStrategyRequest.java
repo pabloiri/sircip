@@ -12,5 +12,5 @@ public record PercepcionStrategyRequest(
         String cuit,
         Short jurisdiccion,
         List<Short> jurisdicciones,
-        BigDecimal monto
+        BigDecimal baseImponible
 ) {}

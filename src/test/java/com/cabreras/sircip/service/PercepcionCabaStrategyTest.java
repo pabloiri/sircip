@@ -60,6 +60,21 @@ class PercepcionCabaStrategyTest {
     }
 
     @Test
+    @DisplayName("request sin importe cuit inscripto en caba, no entrega en caba y en padron, " +
+            "devuelve alicuota del padron")
+    void sinPercepciones_devuelveListaVacia30() {
+        PercepcionStrategyRequest request =
+                new PercepcionStrategyRequest(PERIODO, CUIT, BSAS, List.of(JURISDICCION_CABA), null);
+        var padron = Mockito.mock(PadronCaba.class);
+        Mockito.when(padron.getAlicuota()).thenReturn(ALICUOTA_PADRON);
+        Mockito.when(padronRepository.findById(PADRON_ID)).thenReturn(Optional.of(padron));
+
+        List<PercepcionResponse> resultado = percepcionCabaStrategy.percepciones(request);
+        PercepcionResponse response = new PercepcionResponse(CABA, ALICUOTA_PADRON, null, null);
+        assertThat(resultado).containsExactly(response);
+    }
+
+    @Test
     @DisplayName("cuit inscripto en caba, no entrega en caba y en padron, devuelve alicuota del padron")
     void sinPercepciones_devuelveListaVacia31() {
         PercepcionStrategyRequest request =
@@ -69,7 +84,7 @@ class PercepcionCabaStrategyTest {
         Mockito.when(padronRepository.findById(PADRON_ID)).thenReturn(Optional.of(padron));
 
         List<PercepcionResponse> resultado = percepcionCabaStrategy.percepciones(request);
-        var importe = request.monto().multiply(ALICUOTA_PADRON).divide(BD_100, HALF_UP);
+        var importe = request.baseImponible().multiply(ALICUOTA_PADRON).divide(BD_100, HALF_UP);
         PercepcionResponse response = new PercepcionResponse(CABA, ALICUOTA_PADRON, BD_1000, importe);
         assertThat(resultado).containsExactly(response);
     }
@@ -82,7 +97,7 @@ class PercepcionCabaStrategyTest {
         Mockito.when(padronRepository.findById(PADRON_ID)).thenReturn(empty());
 
         List<PercepcionResponse> resultado = percepcionCabaStrategy.percepciones(request);
-        var importe = request.monto().multiply(ALICUOTA_1).divide(BD_100, HALF_UP);
+        var importe = request.baseImponible().multiply(ALICUOTA_1).divide(BD_100, HALF_UP);
         PercepcionResponse response = new PercepcionResponse(CABA, ALICUOTA_1, BD_1000, importe);
         assertThat(resultado).containsExactly(response);
     }
@@ -95,7 +110,7 @@ class PercepcionCabaStrategyTest {
         Mockito.when(padronRepository.findById(PADRON_ID)).thenReturn(empty());
 
         List<PercepcionResponse> resultado = percepcionCabaStrategy.percepciones(request);
-        var importe = request.monto().multiply(ALICUOTA_1).divide(BD_100, HALF_UP);
+        var importe = request.baseImponible().multiply(ALICUOTA_1).divide(BD_100, HALF_UP);
         PercepcionResponse response = new PercepcionResponse(CABA, ALICUOTA_1, BD_1000, importe);
         assertThat(resultado).containsExactly(response);
     }
@@ -110,7 +125,7 @@ class PercepcionCabaStrategyTest {
         Mockito.when(padronRepository.findById(PADRON_ID)).thenReturn(Optional.of(padron));
 
         List<PercepcionResponse> resultado = percepcionCabaStrategy.percepciones(request);
-        var importe = request.monto().multiply(ALICUOTA_PADRON).divide(BD_100, HALF_UP);
+        var importe = request.baseImponible().multiply(ALICUOTA_PADRON).divide(BD_100, HALF_UP);
         PercepcionResponse response = new PercepcionResponse(CABA, ALICUOTA_PADRON, BD_1000, importe);
         assertThat(resultado).containsExactly(response);
     }
@@ -125,7 +140,7 @@ class PercepcionCabaStrategyTest {
         Mockito.when(padronRepository.findById(PADRON_ID)).thenReturn(Optional.of(padron));
 
         List<PercepcionResponse> resultado = percepcionCabaStrategy.percepciones(request);
-        var importe = request.monto().multiply(ALICUOTA_PADRON).divide(BD_100, HALF_UP);
+        var importe = request.baseImponible().multiply(ALICUOTA_PADRON).divide(BD_100, HALF_UP);
         PercepcionResponse response = new PercepcionResponse(CABA, ALICUOTA_PADRON, BD_1000, importe);
         assertThat(resultado).containsExactly(response);
     }
@@ -138,7 +153,7 @@ class PercepcionCabaStrategyTest {
         Mockito.when(padronRepository.findById(PADRON_ID)).thenReturn(empty());
 
         List<PercepcionResponse> resultado = percepcionCabaStrategy.percepciones(request);
-        var importe = request.monto().multiply(ALICUOTA_2).divide(BD_100, HALF_UP);
+        var importe = request.baseImponible().multiply(ALICUOTA_2).divide(BD_100, HALF_UP);
         PercepcionResponse response = new PercepcionResponse(CABA, ALICUOTA_2, BD_1000, importe);
         assertThat(resultado).containsExactly(response);
     }

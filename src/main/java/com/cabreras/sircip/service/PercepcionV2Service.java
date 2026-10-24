@@ -19,10 +19,11 @@ public class PercepcionV2Service {
     private final List<PercepcionStrategy> strategyList;
 
     public List<PercepcionResponse> percepciones(LocalDate fecha, String cuit, Short jurisdiccion,
-                                                 List<Short> jurisdicciones, BigDecimal monto) {
+                                                 List<Short> jurisdicciones, BigDecimal baseImponible) {
         YearMonth periodo = YearMonth.from(fecha);
-        var request = new PercepcionStrategyRequest(periodo, cuit, jurisdiccion, jurisdicciones, monto);
-        var percepcionesSircip = percepcionV1Service.percepcion(fecha, cuit, jurisdiccion, monto);
+        baseImponible = Utils.zeroToNull(baseImponible);
+        var request = new PercepcionStrategyRequest(periodo, cuit, jurisdiccion, jurisdicciones, baseImponible);
+        var percepcionesSircip = percepcionV1Service.percepcion(fecha, cuit, jurisdiccion, baseImponible);
         var percepcionesNoSircip = strategyList.stream()
                 .filter(strategy -> !strategy.adheridaSircip(periodo))
                 .flatMap(strategy -> strategy.percepciones(request).stream())

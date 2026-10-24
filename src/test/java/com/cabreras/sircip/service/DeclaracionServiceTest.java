@@ -223,7 +223,7 @@ class DeclaracionServiceTest {
         }
 
         @Test
-        @DisplayName("monto no numérico es inválido")
+        @DisplayName("baseImponible no numérico es inválido")
         void montoInvalido_devuelveTrue() {
             DeclaracionRequest req = solicitudValida("cien", "5.00", "5.00");
             assertThat(declaracionService.hayInvalidas(List.of(req))).isTrue();

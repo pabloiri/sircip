@@ -4,8 +4,8 @@ spring:
 
   datasource:
     url: jdbc:postgresql://localhost:5432/sircip_db
-    username: postgres
-    password: secret
+    username: app_local_ro
+    password: appReaderLocal2026
     driver-class-name: org.postgresql.Driver
 
   jpa:

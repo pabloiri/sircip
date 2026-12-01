@@ -20,7 +20,7 @@ public class JurisdiccionesCache {
         vigenciaDesde.put((short) 916, vigencia);
         vigenciaDesde.put((short) 918, vigencia);
         vigenciaDesde.put((short) 922, vigencia);
-        vigenciaDesde.put((short) 924, vigencia);
+        vigenciaDesde.put((short) 923, vigencia);
     }
 
     public Boolean adheridaSircip(Short id, YearMonth periodo) {

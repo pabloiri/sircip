@@ -2,7 +2,6 @@ package com.cabreras.sircip.service;
 
 import com.cabreras.sircip.dto.PercepcionResponse;
 import com.cabreras.sircip.dto.PercepcionStrategyRequest;
-import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.math.BigDecimal;
@@ -18,7 +17,7 @@ public interface PercepcionStrategy {
 
     boolean adheridaSircip(YearMonth periodo);
 
-    static @Nullable BigDecimal calcularImpuesto(@MonotonicNonNull BigDecimal baseImponible, BigDecimal alicuota) {
+    static @Nullable BigDecimal calcularImpuesto(BigDecimal baseImponible, BigDecimal alicuota) {
         return  (baseImponible == null || baseImponible.signum() == 0) ?
                 null : baseImponible.multiply(alicuota).divide(BD_100, RoundingMode.HALF_UP);
     }

@@ -2,6 +2,10 @@ spring:
   application:
     name: sircip
 
+  threads:
+    virtual:
+      enabled: true
+
   datasource:
     url: jdbc:postgresql://localhost:5432/sircip_db
     username: app_local_ro

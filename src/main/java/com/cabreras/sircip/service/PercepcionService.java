@@ -45,7 +45,7 @@ public class PercepcionService {
     }
 
     public List<PercepcionResponse> percepciones(DeclaracionRequest req) {
-        LocalDate fecha = LocalDate.parse(req.fecha(), formateadorFecha);
+        LocalDate fecha = LocalDate.parse(req.fechaCrc(), formateadorFecha);
         Short jurisdiccion = Short.valueOf(req.jurisdiccion());
         BigDecimal monto = new BigDecimal(req.monto());
         return percepcion(fecha, req.cuit(), jurisdiccion, monto);

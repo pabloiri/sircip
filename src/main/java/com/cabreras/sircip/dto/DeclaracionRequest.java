@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record DeclaracionRequest(
         String cuit,
+        String fechaCrc,
         String fecha,
         String jurisdiccion,
         String tipoComprobante,

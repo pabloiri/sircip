@@ -34,21 +34,22 @@ class DeclaracionServiceTest {
     private DeclaracionService declaracionService;
 
     private static final String CUIT = "20123456789";
-    private static final String FECHA = "15/03/2024";
+    private static final String FECHA_CRC = "11/03/2024";
+    private static final String FECHA = "15/04/2024";
     private static final YearMonth PERIODO = YearMonth.of(2024, 3);
 
     private DeclaracionRequest solicitud(String numeroComprobante, String monto, String alicuota, String percepcion) {
-        return new DeclaracionRequest(CUIT, FECHA, "900", "1", "A", "0001",
+        return new DeclaracionRequest(CUIT, FECHA_CRC, FECHA, "900", "1", "A", "0001",
                 numeroComprobante, monto, alicuota, percepcion, "");
     }
 
     private DeclaracionRequest solicitudValida(String monto, String alicuota, String montoPercibido) {
-        return solicitud(CUIT, FECHA, "900", monto, alicuota, montoPercibido, "00000123");
+        return solicitud(CUIT, FECHA_CRC, FECHA, "900", monto, alicuota, montoPercibido, "00000123");
     }
 
-    private DeclaracionRequest solicitud(String cuit, String fecha, String jurisdiccion, String monto,
+    private DeclaracionRequest solicitud(String cuit, String fechaCrc, String fecha, String jurisdiccion, String monto,
                                          String alicuota, String montoPercibido, String numeroComprobante) {
-        return new DeclaracionRequest(cuit, fecha, jurisdiccion, "1", "A", "0001",
+        return new DeclaracionRequest(cuit, fechaCrc, fecha, jurisdiccion, "1", "A", "0001",
                 numeroComprobante, monto, alicuota, montoPercibido, "");
     }
 
@@ -69,7 +70,7 @@ class DeclaracionServiceTest {
             DeclaracionRequest solicitud = solicitud("00000123", "100.00", "5.00", "5.00");
 
             String resultado = declaracionService.declaracion(List.of(solicitud));
-            String expected = "20123456789,22,15/03/2024,1,1,0,900,1,A,0001,00000123,100.00,5.00,5.00,,,A";
+            String expected = "20123456789,22,15/04/2024,1,1,0,900,1,A,0001,00000123,100.00,5.00,5.00,,,A";
             assertThat(resultado).isEqualTo(expected);
         }
 
@@ -83,9 +84,9 @@ class DeclaracionServiceTest {
 
             String resultado = declaracionService.declaracion(List.of(solicitud));
             String expected = """
-            20123456789,22,15/03/2024,1,,0,900,1,A,0001,00000123,100.00,5.00,5.00,,,A
+            20123456789,22,15/04/2024,1,,0,900,1,A,0001,00000123,100.00,5.00,5.00,,,A
             DIFERENCIAS
-            20123456789,22,15/03/2024,1,1,0,900,1,A,0001,00000123,100.00,7.50,7.50,,,A""";
+            20123456789,22,15/04/2024,1,1,0,900,1,A,0001,00000123,100.00,7.50,7.50,,,A""";
             assertThat(resultado).isEqualTo(expected);
         }
 
@@ -102,8 +103,8 @@ class DeclaracionServiceTest {
 
             String resultado = declaracionService.declaracion(List.of(req1, req2));
             String expected = """
-            20123456789,22,15/03/2024,1,1,0,900,1,A,0001,00000123,100.00,5.00,5.00,,,A
-            20123456789,22,15/03/2024,1,1,0,900,1,A,0001,00000124,200.00,1.00,2.00,,,A""";
+            20123456789,22,15/04/2024,1,1,0,900,1,A,0001,00000123,100.00,5.00,5.00,,,A
+            20123456789,22,15/04/2024,1,1,0,900,1,A,0001,00000124,200.00,1.00,2.00,,,A""";
             assertThat(resultado).isEqualTo(expected);
         }
 
@@ -116,7 +117,7 @@ class DeclaracionServiceTest {
 
             String resultado = declaracionService.declaracion(List.of(enviada));
             String expected = """
-            20123456789,22,15/03/2024,1,,0,900,1,A,0001,00000123,100.00,5.00,5.00,,,A
+            20123456789,22,15/04/2024,1,,0,900,1,A,0001,00000123,100.00,5.00,5.00,,,A
             DIFERENCIAS
             No se pudo calcular la percepción para tipo comprobante 1, letra A, número comprobante 00000123, punto venta 0001""";
             assertThat(resultado).isEqualTo(expected);
@@ -133,10 +134,10 @@ class DeclaracionServiceTest {
 
             String resultado = declaracionService.declaracion(List.of(enviada1, enviada2));
             String expected = """
-            20123456789,22,15/03/2024,1,1,0,900,1,A,0001,00000123,100.00,3.00,3.00,,,A
-            20123456789,22,15/03/2024,1,,0,900,1,A,0001,00000123,100.00,1.00,1.00,,,A
+            20123456789,22,15/04/2024,1,1,0,900,1,A,0001,00000123,100.00,3.00,3.00,,,A
+            20123456789,22,15/04/2024,1,,0,900,1,A,0001,00000123,100.00,1.00,1.00,,,A
             DIFERENCIAS
-            20123456789,22,15/03/2024,1,1,0,900,1,A,0001,00000123,100.00,3.00,3.00,,,A""";
+            20123456789,22,15/04/2024,1,1,0,900,1,A,0001,00000123,100.00,3.00,3.00,,,A""";
             assertThat(resultado).isEqualTo(expected);
         }
 
@@ -152,10 +153,10 @@ class DeclaracionServiceTest {
 
             String resultado = declaracionService.declaracion(List.of(enviada));
             String expected = """
-            20123456789,22,15/03/2024,1,1,0,900,1,A,0001,00000123,100.00,3.00,3.00,,,A
+            20123456789,22,15/04/2024,1,1,0,900,1,A,0001,00000123,100.00,3.00,3.00,,,A
             DIFERENCIAS
-            20123456789,22,15/03/2024,1,1,0,900,1,A,0001,00000123,100.00,3.00,3.00,,,A
-            20123456789,22,15/03/2024,1,5,0,900,1,A,0001,00000123,100.00,1.00,1.00,,,A""";
+            20123456789,22,15/04/2024,1,1,0,900,1,A,0001,00000123,100.00,3.00,3.00,,,A
+            20123456789,22,15/04/2024,1,5,0,900,1,A,0001,00000123,100.00,1.00,1.00,,,A""";
             assertThat(resultado).isEqualTo(expected);
         }
 
@@ -172,8 +173,8 @@ class DeclaracionServiceTest {
 
             String resultado = declaracionService.declaracion(List.of(enviada1, enviada2));
             String expected = """
-            20123456789,22,15/03/2024,1,1,0,900,1,A,0001,00000123,100.00,1.00,1.00,,,A
-            20123456789,22,15/03/2024,1,5,0,900,1,A,0001,00000123,100.00,1.00,1.00,,,A""";
+            20123456789,22,15/04/2024,1,1,0,900,1,A,0001,00000123,100.00,1.00,1.00,,,A
+            20123456789,22,15/04/2024,1,5,0,900,1,A,0001,00000123,100.00,1.00,1.00,,,A""";
             assertThat(resultado).isEqualTo(expected);
             assertThat(resultado).doesNotContain("DIFERENCIAS");
         }
@@ -211,14 +212,21 @@ class DeclaracionServiceTest {
         @Test
         @DisplayName("fecha con formato incorrecto es inválida")
         void fechaInvalida_devuelveTrue() {
-            DeclaracionRequest req = solicitud(CUIT, "2024-03-15", "900", "100.00", "5.00", "5.00", "00000123");
+            DeclaracionRequest req = solicitud(CUIT, FECHA_CRC, "2024-03-15", "900", "100.00", "5.00", "5.00", "00000123");
+            assertThat(declaracionService.hayInvalidas(List.of(req))).isTrue();
+        }
+
+        @Test
+        @DisplayName("fechaCrc con formato incorrecto es inválida")
+        void fechaCrcInvalida_devuelveTrue() {
+            DeclaracionRequest req = solicitud(CUIT, "2024-03-11", FECHA, "900", "100.00", "5.00", "5.00", "00000123");
             assertThat(declaracionService.hayInvalidas(List.of(req))).isTrue();
         }
 
         @Test
         @DisplayName("jurisdicción no numérica es inválida")
         void jurisdiccionInvalida_devuelveTrue() {
-            DeclaracionRequest req = solicitud(CUIT, FECHA, "abc", "100.00", "5.00", "5.00", "00000123");
+            DeclaracionRequest req = solicitud(CUIT, FECHA_CRC,FECHA , "abc", "100.00", "5.00", "5.00", "00000123");
             assertThat(declaracionService.hayInvalidas(List.of(req))).isTrue();
         }
 
@@ -247,7 +255,7 @@ class DeclaracionServiceTest {
         @DisplayName("una sola solicitud inválida entre varias válidas alcanza para devolver true")
         void unaInvalidaEntreVarias_devuelveTrue() {
             DeclaracionRequest valida = solicitudValida("100.00", "5.00", "5.00");
-            DeclaracionRequest invalida = solicitud(CUIT, "fecha-mala", "900", "100.00", "5.00", "5.00", "00000123");
+            DeclaracionRequest invalida = solicitud(CUIT, FECHA_CRC, "fecha-mala", "900", "100.00", "5.00", "5.00", "00000123");
 
             assertThat(declaracionService.hayInvalidas(List.of(valida, invalida))).isTrue();
         }

@@ -70,7 +70,7 @@ public class DeclaracionService {
                                            List<String> lineas, List<String> diferencias) {
         DeclaracionRequest primero = requestsDeUnComprobante.getFirst();
         List<PercepcionResponse> calculadas = percepcionService.percepciones(primero);
-        String crc = obtenerCrc(primero.cuit(), primero.fecha());
+        String crc = obtenerCrc(primero.cuit(), primero.fechaCrc());
         boolean hayDiferencias = false;
 
         List<PercepcionResponse> pendientes = new ArrayList<>(calculadas);
@@ -129,7 +129,7 @@ public class DeclaracionService {
     }
 
     private DeclaracionRequest construirDiferencia(DeclaracionRequest base, PercepcionResponse calculada) {
-        return new DeclaracionRequest(base.cuit(), base.fecha(), base.jurisdiccion(),
+        return new DeclaracionRequest(base.cuit(), base.fechaCrc(), base.fecha(), base.jurisdiccion(),
                 base.tipoComprobante(), base.letra(), base.puntoVenta(), base.numeroComprobante(),
                 base.monto(), calculada.alicuota().toString(), calculada.importe().toString(),
                 base.comprobanteOriginal());
@@ -145,12 +145,13 @@ public class DeclaracionService {
     }
 
     private boolean esInvalida(DeclaracionRequest req) {
-        if (esVacio(req.fecha()) || esVacio(req.jurisdiccion())
+        if (esVacio(req.fechaCrc()) || esVacio(req.fecha()) || esVacio(req.jurisdiccion())
                 || esVacio(req.monto()) || esVacio(req.alicuota())
                 || esVacio(req.montoPercibido())) {
             return true;
         }
         try {
+            LocalDate.parse(req.fechaCrc(), formateadorFecha);
             LocalDate.parse(req.fecha(), formateadorFecha);
             Short.valueOf(req.jurisdiccion());
             BigDecimal monto = new BigDecimal(req.monto());

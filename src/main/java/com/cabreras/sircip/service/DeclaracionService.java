@@ -76,10 +76,9 @@ public class DeclaracionService {
         List<PercepcionResponse> pendientes = new ArrayList<>(calculadas);
         for (DeclaracionRequest request : requestsDeUnComprobante) {
             Optional<PercepcionResponse> calculada = tomarCalculada(pendientes, request.alicuota());
-            // sin calculada con esa alícuota, o con distinto importe: diferencia
-            hayDiferencias |= calculada
-                    .map(c -> !sonIguales(c.importe(), new BigDecimal(request.montoPercibido())))
-                    .orElse(true);
+            // sin calculada con esa alícuota -> diferencia
+            // ya no se compara el importe
+            hayDiferencias |= calculada.isEmpty();
             String tipo = calculada.map(DeclaracionService::tipoRegistro).orElse("");
             lineas.add(construirLineaTxt(request, crc, tipo));
         }
